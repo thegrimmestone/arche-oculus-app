@@ -18,7 +18,12 @@ on:
 
 jobs:
   build-ios:
-    runs-on: macos-latest
+    # macos-13 (Intel) instead of macos-latest (arm64): GitHub's hosted
+    # macOS arm64 runners are capacity-constrained and jobs get cancelled
+    # after ~15 min without a runner ("not acquired by Runner of type
+    # hosted even after multiple attempts"). The Intel pool is separate.
+    # Xcode on Intel still builds arm64 iOS apps (cross-compiles).
+    runs-on: macos-13
     steps:
       - name: Check out source
         uses: actions/checkout@v4
