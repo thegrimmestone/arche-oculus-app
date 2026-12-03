@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+
+# Android native shell and APKs (the iOS repo does not need them)
+android/
+*.apk
+
+# Retired manual build system
+manual-build/
+
+# OTA update publishing (lives in the separate arche-oculus-updates repo)
+updates/
+
+# OS / editor
+.DS_Store
+.idea/
+*.log
