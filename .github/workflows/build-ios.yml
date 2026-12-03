@@ -1,0 +1,67 @@
+name: Build iOS IPA
+
+# Builds the Arche Oculus iOS app on a macOS runner and uploads an
+# UNSIGNED .ipa as an artifact. The .ipa is unsigned on purpose: the
+# friend sideloads it with AltStore or Sideloadly, which re-signs it with
+# their own Apple ID. No Apple Developer certificate is needed or used.
+#
+# The iOS app uses the same web code and the same OTA manifest URL as the
+# Android app, so it receives the same over-the-air updates.
+#
+# Trigger: manually (Actions > Build iOS IPA > Run workflow) or on push
+# to main. Re-run it whenever the web code or the native shell changes.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web app
+        run: npm run build
+
+      - name: Sync Capacitor (copies web assets, runs pod install)
+        run: npx cap sync ios
+
+      - name: Build iOS app (unsigned, generic device)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/derivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package .ipa
+        run: |
+          APP="build/derivedData/Build/Products/Release-iphoneos/App.app"
+          test -d "$APP" || { echo "ERROR: $APP not found"; exit 1; }
+          mkdir -p Payload
+          cp -r "$APP" Payload/
+          zip -r ArcheOculus.ipa Payload
+          ls -la ArcheOculus.ipa
+
+      - name: Upload .ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArcheOculus-ios
+          path: ArcheOculus.ipa
+          if-no-files-found: error
