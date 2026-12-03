@@ -1,0 +1,1 @@
+{"android":{"allowMixedContent":false},"appId":"com.archeoculus.app","appName":"Arche Oculus","backgroundColor":"#0e0f13","plugins":{"LiveUpdate":{"autoDeleteBundles":true,"readyTimeout":10000}},"server":{"androidScheme":"https"},"webDir":"dist"}
