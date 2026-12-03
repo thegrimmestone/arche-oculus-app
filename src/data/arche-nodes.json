@@ -1,0 +1,2348 @@
+{
+ "101500002": {
+  "name": "Tuning Starting Point",
+  "tier": "None",
+  "effects": [],
+  "cost": 0
+ },
+ "101500003": {
+  "name": "Tuning Connection Point",
+  "tier": "None",
+  "effects": [],
+  "cost": 1
+ },
+ "101500101": {
+  "name": "Mutant Cell Slot",
+  "tier": "None",
+  "effects": [],
+  "cost": 0
+ },
+ "101500102": {
+  "name": "Mutant Cell Slot",
+  "tier": "None",
+  "effects": [],
+  "cost": 0
+ },
+ "101500103": {
+  "name": "Mutant Cell Slot",
+  "tier": "None",
+  "effects": [],
+  "cost": 0
+ },
+ "101500104": {
+  "name": "Mutant Cell Slot",
+  "tier": "None",
+  "effects": [],
+  "cost": 0
+ },
+ "101500105": {
+  "name": "Mutant Cell Slot",
+  "tier": "None",
+  "effects": [],
+  "cost": 0
+ },
+ "101510001": {
+  "name": "Enhanced Weapon ATK",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Firearm ATK",
+    "value": 0.2,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Explosive ATK",
+    "value": 0.2,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon ATK",
+    "value": 0.2,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510002": {
+  "name": "Enhanced Weapon ATK",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Firearm ATK",
+    "value": 0.2,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Explosive ATK",
+    "value": 0.2,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon ATK",
+    "value": 0.2,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510003": {
+  "name": "Enhanced Weapon ATK",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Firearm ATK",
+    "value": 0.2,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Explosive ATK",
+    "value": 0.2,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon ATK",
+    "value": 0.2,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510004": {
+  "name": "Enhanced Weapon ATK",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Firearm ATK",
+    "value": 0.2,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Explosive ATK",
+    "value": 0.2,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon ATK",
+    "value": 0.2,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510005": {
+  "name": "Enhanced Weapon ATK",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Firearm ATK",
+    "value": 0.2,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Explosive ATK",
+    "value": 0.2,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon ATK",
+    "value": 0.2,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510011": {
+  "name": "Enhanced Max HP",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max HP",
+    "value": 1.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510012": {
+  "name": "Enhanced Max HP",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max HP",
+    "value": 1.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510013": {
+  "name": "Enhanced Max HP",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max HP",
+    "value": 1.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510014": {
+  "name": "Enhanced Max HP",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max HP",
+    "value": 1.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510015": {
+  "name": "Enhanced Max HP",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max HP",
+    "value": 1.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510021": {
+  "name": "Enhanced Max MP",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max MP",
+    "value": 0.3,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510022": {
+  "name": "Enhanced Max MP",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max MP",
+    "value": 0.3,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510023": {
+  "name": "Enhanced Max MP",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max MP",
+    "value": 0.3,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510024": {
+  "name": "Enhanced Max MP",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max MP",
+    "value": 0.3,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510025": {
+  "name": "Enhanced Max MP",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max MP",
+    "value": 0.3,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510031": {
+  "name": "Enhanced DEF",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "DEF",
+    "value": 13.4,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510032": {
+  "name": "Enhanced DEF",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "DEF",
+    "value": 13.4,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510033": {
+  "name": "Enhanced DEF",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "DEF",
+    "value": 13.4,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510034": {
+  "name": "Enhanced DEF",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "DEF",
+    "value": 13.4,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510035": {
+  "name": "Enhanced DEF",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "DEF",
+    "value": 13.4,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510041": {
+  "name": "Enhanced Max Shield",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max Shield",
+    "value": 2.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510042": {
+  "name": "Enhanced Max Shield",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max Shield",
+    "value": 2.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510043": {
+  "name": "Enhanced Max Shield",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max Shield",
+    "value": 2.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510044": {
+  "name": "Enhanced Max Shield",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max Shield",
+    "value": 2.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510045": {
+  "name": "Enhanced Max Shield",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max Shield",
+    "value": 2.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510051": {
+  "name": "Enhanced Skill Power",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Skill Power",
+    "value": 41.605,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101510052": {
+  "name": "Enhanced Skill Power",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Skill Power",
+    "value": 41.605,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101510053": {
+  "name": "Enhanced Skill Power",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Skill Power",
+    "value": 41.605,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101510054": {
+  "name": "Enhanced Skill Power",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Skill Power",
+    "value": 41.605,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101510055": {
+  "name": "Enhanced Skill Power",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Skill Power",
+    "value": 41.605,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101510061": {
+  "name": "Enhanced Additional Weapon ATK (vs. Colossus)",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Additional Weapon ATK (vs. Colossus)",
+    "value": 31.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510071": {
+  "name": "Enhanced Attribute Status Effect Trigger Rate",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Attribute Status Effect Trigger Rate",
+    "value": 41.3,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510081": {
+  "name": "Enhanced Advantage Affinity DMG Modifier",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Advantage Affinity DMG Modifier",
+    "value": 4.6,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101510091": {
+  "name": "Enhanced Weapon Critical Hit Rate",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Firearm Critical Hit Rate",
+    "value": 2.5,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon Critical Hit Rate",
+    "value": 2.5,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510101": {
+  "name": "Enhanced Weapon Critical Hit Damage",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Firearm Critical Hit Damage",
+    "value": 1.9,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon Critical Hit Damage",
+    "value": 1.9,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510111": {
+  "name": "Enhanced Weapon Specialized Performance",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Weak Point Damage",
+    "value": 2.0,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon Piercing Rate Modifier",
+    "value": 2.0,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101510121": {
+  "name": "Enhanced Double Strike Chance",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Multi-Hit Chance",
+    "value": 2.0,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Additional Attack Chance",
+    "value": 2.0,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101510131": {
+  "name": "Enhanced Double Strike Multiplier",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Multi-Hit Damage",
+    "value": 2.0,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Additional Attack Damage",
+    "value": 2.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510141": {
+  "name": "Enhanced Rounds per Magazine",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Rounds per Magazine",
+    "value": 1.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510151": {
+  "name": "Enhanced Fire Rate",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Fire Rate",
+    "value": -0.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510161": {
+  "name": "Enhanced Max General Rounds",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max General Rounds Modifier",
+    "value": 7.5,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510171": {
+  "name": "Enhanced Max Special Rounds",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max Special Rounds Modifier",
+    "value": 7.5,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510181": {
+  "name": "Enhanced Max Impact Rounds",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max Impact Rounds Modifier",
+    "value": 7.5,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510191": {
+  "name": "Enhanced Max High-Power Rounds",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max High-Power Rounds Modifier",
+    "value": 7.5,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510201": {
+  "name": "Enhanced Max Rounds - All",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Max General Rounds Modifier",
+    "value": 7.5,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Max Special Rounds Modifier",
+    "value": 7.5,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Max Impact Rounds Modifier",
+    "value": 7.5,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Max High-Power Rounds Modifier",
+    "value": 7.5,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510211": {
+  "name": "Enhanced Accuracy",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Hip Fire Accuracy",
+    "value": 4.6,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Aimed Shot Accuracy",
+    "value": 4.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510221": {
+  "name": "Reload Time Modifier",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Reload Time Modifier",
+    "value": 4.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510231": {
+  "name": "Enhanced Skill Power Modifier",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Skill Power Modifier",
+    "value": 0.4,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101510241": {
+  "name": "Enhanced Skill Critical Hit Rate",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Skill Critical Hit Rate",
+    "value": 7.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510251": {
+  "name": "Enhanced Skill Critical Hit Damage",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Skill Critical Hit Damage",
+    "value": 7.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510261": {
+  "name": "Skill Duration Enhancement",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Skill Duration UP",
+    "value": 1.2,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510271": {
+  "name": "Enhanced Skill Effect Range",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Skill Effect Range",
+    "value": 5.1,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510281": {
+  "name": "Enhanced Skill Cost",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Skill Cost",
+    "value": -0.4,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101510291": {
+  "name": "Enhanced Skill Cooldown",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Skill Cooldown",
+    "value": -0.6,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101510301": {
+  "name": "Enhanced Additional Skill ATK (vs. Colossus)",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Additional Skill ATK (vs. Colossus)",
+    "value": 8.2,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510311": {
+  "name": "Enhanced HP Recovery Modifier",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "HP Recovery Modifier",
+    "value": 1.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510321": {
+  "name": "Enhanced MP Recovery Modifier",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "MP Recovery Modifier",
+    "value": 0.4,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510331": {
+  "name": "Enhanced Movement Speed",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Movement Speed",
+    "value": 1.0,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Sprint Speed",
+    "value": 1.0,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Movement Speed While Aiming",
+    "value": 1.0,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Movement Speed While Firing",
+    "value": 1.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510341": {
+  "name": "Enhanced Fire Resistance",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Fire Resistance",
+    "value": 6.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510351": {
+  "name": "Enhanced Chill Resistance",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Chill Resistance",
+    "value": 6.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510361": {
+  "name": "Enhanced Electric Resistance",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Electric Resistance",
+    "value": 6.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510371": {
+  "name": "Enhanced Toxin Resistance",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Toxin Resistance",
+    "value": 6.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510381": {
+  "name": "Mitigated Incoming DMG",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Incoming Damage Modifier",
+    "value": -0.5,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101510391": {
+  "name": "Enhanced All Attribute Resistances",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Fire Resistance",
+    "value": 2.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101510401": {
+  "name": "Enhanced HP Recovery Out of Combat",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "HP Recovery Out of Combat",
+    "value": 5.265,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101510411": {
+  "name": "Enhanced MP Recovery Out of Combat",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "MP Recovery Out of Combat",
+    "value": 0.24,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101510421": {
+  "name": "Enhanced Shield Recovery Out of Combat",
+  "tier": "Tier1",
+  "effects": [
+   {
+    "stat": "Shield Recovery Out of Combat",
+    "value": 1.762,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101520001": {
+  "name": "Enhanced Weapon ATK",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Firearm ATK",
+    "value": 2.6,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Explosive ATK",
+    "value": 2.6,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon ATK",
+    "value": 2.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520002": {
+  "name": "Enhanced Weapon ATK",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Firearm ATK",
+    "value": 2.6,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Explosive ATK",
+    "value": 2.6,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon ATK",
+    "value": 2.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520003": {
+  "name": "Enhanced Weapon ATK",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Firearm ATK",
+    "value": 2.6,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Explosive ATK",
+    "value": 2.6,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon ATK",
+    "value": 2.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520004": {
+  "name": "Enhanced Weapon ATK",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Firearm ATK",
+    "value": 2.6,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Explosive ATK",
+    "value": 2.6,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon ATK",
+    "value": 2.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520005": {
+  "name": "Enhanced Weapon ATK",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Firearm ATK",
+    "value": 2.6,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Explosive ATK",
+    "value": 2.6,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon ATK",
+    "value": 2.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520011": {
+  "name": "Enhanced Max HP",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max HP",
+    "value": 42.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520012": {
+  "name": "Enhanced Max HP",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max HP",
+    "value": 42.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520013": {
+  "name": "Enhanced Max HP",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max HP",
+    "value": 42.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520014": {
+  "name": "Enhanced Max HP",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max HP",
+    "value": 42.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520015": {
+  "name": "Enhanced Max HP",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max HP",
+    "value": 42.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520021": {
+  "name": "Enhanced Max MP",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max MP",
+    "value": 5.1,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520022": {
+  "name": "Enhanced Max MP",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max MP",
+    "value": 5.1,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520023": {
+  "name": "Enhanced Max MP",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max MP",
+    "value": 5.1,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520024": {
+  "name": "Enhanced Max MP",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max MP",
+    "value": 5.1,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520025": {
+  "name": "Enhanced Max MP",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max MP",
+    "value": 5.1,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520031": {
+  "name": "Enhanced DEF",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "DEF",
+    "value": 62.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520032": {
+  "name": "Enhanced DEF",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "DEF",
+    "value": 62.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520033": {
+  "name": "Enhanced DEF",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "DEF",
+    "value": 62.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520034": {
+  "name": "Enhanced DEF",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "DEF",
+    "value": 62.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520035": {
+  "name": "Enhanced DEF",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "DEF",
+    "value": 62.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520041": {
+  "name": "Enhanced Max Shield",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max Shield",
+    "value": 59.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520042": {
+  "name": "Enhanced Max Shield",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max Shield",
+    "value": 59.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520043": {
+  "name": "Enhanced Max Shield",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max Shield",
+    "value": 59.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520044": {
+  "name": "Enhanced Max Shield",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max Shield",
+    "value": 59.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520045": {
+  "name": "Enhanced Max Shield",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max Shield",
+    "value": 59.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520051": {
+  "name": "Enhanced Skill Power",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Skill Power",
+    "value": 800.931,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101520052": {
+  "name": "Enhanced Skill Power",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Skill Power",
+    "value": 800.931,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101520053": {
+  "name": "Enhanced Skill Power",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Skill Power",
+    "value": 800.931,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101520054": {
+  "name": "Enhanced Skill Power",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Skill Power",
+    "value": 800.931,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101520055": {
+  "name": "Enhanced Skill Power",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Skill Power",
+    "value": 800.931,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101520061": {
+  "name": "Enhanced Additional Weapon ATK (vs. Colossus)",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Additional Weapon ATK (vs. Colossus)",
+    "value": 144.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520071": {
+  "name": "Enhanced Attribute Status Effect Trigger Rate",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Attribute Status Effect Trigger Rate",
+    "value": 4.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520081": {
+  "name": "Enhanced Advantage Affinity DMG Modifier",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Advantage Affinity DMG Modifier",
+    "value": 22.0,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101520091": {
+  "name": "Enhanced Weapon Critical Hit Rate",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Firearm Critical Hit Rate",
+    "value": 6.0,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon Critical Hit Rate",
+    "value": 6.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520101": {
+  "name": "Enhanced Weapon Critical Hit Damage",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Firearm Critical Hit Damage",
+    "value": 9.0,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon Critical Hit Damage",
+    "value": 9.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520111": {
+  "name": "Enhanced Weapon Specialized Performance",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Weak Point Damage",
+    "value": 4.0,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon Piercing Rate Modifier",
+    "value": 4.0,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101520121": {
+  "name": "Enhanced Double Strike Chance",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Multi-Hit Chance",
+    "value": 5.0,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Additional Attack Chance",
+    "value": 5.0,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101520131": {
+  "name": "Enhanced Double Strike Multiplier",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Multi-Hit Damage",
+    "value": 5.0,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Additional Attack Damage",
+    "value": 5.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520141": {
+  "name": "Enhanced Rounds per Magazine",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Rounds per Magazine",
+    "value": 4.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520151": {
+  "name": "Enhanced Fire Rate",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Fire Rate",
+    "value": -3.5,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520161": {
+  "name": "Enhanced Max General Rounds",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max General Rounds Modifier",
+    "value": 35.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520171": {
+  "name": "Enhanced Max Special Rounds",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max Special Rounds Modifier",
+    "value": 35.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520181": {
+  "name": "Enhanced Max Impact Rounds",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max Impact Rounds Modifier",
+    "value": 35.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520191": {
+  "name": "Enhanced Max High-Power Rounds",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max High-Power Rounds Modifier",
+    "value": 35.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520201": {
+  "name": "Enhanced Max Rounds - All",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Max General Rounds Modifier",
+    "value": 35.0,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Max Special Rounds Modifier",
+    "value": 35.0,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Max Impact Rounds Modifier",
+    "value": 35.0,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Max High-Power Rounds Modifier",
+    "value": 35.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520211": {
+  "name": "Enhanced Accuracy",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Hip Fire Accuracy",
+    "value": 21.5,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Aimed Shot Accuracy",
+    "value": 21.5,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520221": {
+  "name": "Reload Time Modifier",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Reload Time Modifier",
+    "value": 10.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520231": {
+  "name": "Enhanced Skill Power Modifier",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Skill Power Modifier",
+    "value": 3.4,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101520241": {
+  "name": "Enhanced Skill Critical Hit Rate",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Skill Critical Hit Rate",
+    "value": 18.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520251": {
+  "name": "Enhanced Skill Critical Hit Damage",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Skill Critical Hit Damage",
+    "value": 18.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520261": {
+  "name": "Skill Duration Enhancement",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Skill Duration UP",
+    "value": 5.4,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520271": {
+  "name": "Enhanced Skill Effect Range",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Skill Effect Range",
+    "value": 24.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520281": {
+  "name": "Enhanced Skill Cost",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Skill Cost",
+    "value": -2.3,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101520291": {
+  "name": "Enhanced Skill Cooldown",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Skill Cooldown",
+    "value": -4.0,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101520301": {
+  "name": "Enhanced Additional Skill ATK (vs. Colossus)",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Additional Skill ATK (vs. Colossus)",
+    "value": 37.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520311": {
+  "name": "Enhanced HP Recovery Modifier",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "HP Recovery Modifier",
+    "value": 7.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520321": {
+  "name": "Enhanced MP Recovery Modifier",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "MP Recovery Modifier",
+    "value": 13.5,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520331": {
+  "name": "Enhanced Movement Speed",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Movement Speed",
+    "value": 4.7,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Sprint Speed",
+    "value": 4.7,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Movement Speed While Aiming",
+    "value": 4.7,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Movement Speed While Firing",
+    "value": 4.7,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520341": {
+  "name": "Enhanced Fire Resistance",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Fire Resistance",
+    "value": 27.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520351": {
+  "name": "Enhanced Chill Resistance",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Chill Resistance",
+    "value": 27.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520361": {
+  "name": "Enhanced Electric Resistance",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Electric Resistance",
+    "value": 27.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520371": {
+  "name": "Enhanced Toxin Resistance",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Toxin Resistance",
+    "value": 27.6,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520381": {
+  "name": "Mitigated Incoming DMG",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Incoming Damage Modifier",
+    "value": -2.0,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101520391": {
+  "name": "Enhanced All Attribute Resistances",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Fire Resistance",
+    "value": 19.5,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Chill Resistance",
+    "value": 19.5,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Electric Resistance",
+    "value": 19.5,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Toxin Resistance",
+    "value": 19.5,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 1
+ },
+ "101520401": {
+  "name": "Enhanced HP Recovery Out of Combat",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "HP Recovery Out of Combat",
+    "value": 24.57,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101520411": {
+  "name": "Enhanced MP Recovery Out of Combat",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "MP Recovery Out of Combat",
+    "value": 1.121,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101520421": {
+  "name": "Enhanced Shield Recovery Out of Combat",
+  "tier": "Tier2",
+  "effects": [
+   {
+    "stat": "Shield Recovery Out of Combat",
+    "value": 8.223,
+    "op": "Add"
+   }
+  ],
+  "cost": 1
+ },
+ "101530001": {
+  "name": "Enhanced Weapon ATK",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Firearm ATK",
+    "value": 5.8,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Explosive ATK",
+    "value": 5.8,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon ATK",
+    "value": 5.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530002": {
+  "name": "Enhanced Weapon ATK",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Firearm ATK",
+    "value": 5.8,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Explosive ATK",
+    "value": 5.8,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon ATK",
+    "value": 5.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530003": {
+  "name": "Enhanced Weapon ATK",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Firearm ATK",
+    "value": 5.8,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Explosive ATK",
+    "value": 5.8,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon ATK",
+    "value": 5.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530004": {
+  "name": "Enhanced Weapon ATK",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Firearm ATK",
+    "value": 5.8,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Explosive ATK",
+    "value": 5.8,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon ATK",
+    "value": 5.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530005": {
+  "name": "Enhanced Weapon ATK",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Firearm ATK",
+    "value": 5.8,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Explosive ATK",
+    "value": 5.8,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Melee Weapon ATK",
+    "value": 5.8,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530011": {
+  "name": "Enhanced Max HP",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Max HP",
+    "value": 55.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530012": {
+  "name": "Enhanced Max HP",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Max HP",
+    "value": 55.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530013": {
+  "name": "Enhanced Max HP",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Max HP",
+    "value": 55.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530014": {
+  "name": "Enhanced Max HP",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Max HP",
+    "value": 55.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530015": {
+  "name": "Enhanced Max HP",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Max HP",
+    "value": 55.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530021": {
+  "name": "Enhanced Max MP",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Max MP",
+    "value": 30.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530022": {
+  "name": "Enhanced Max MP",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Max MP",
+    "value": 30.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530023": {
+  "name": "Enhanced Max MP",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Max MP",
+    "value": 30.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530024": {
+  "name": "Enhanced Max MP",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Max MP",
+    "value": 30.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530025": {
+  "name": "Enhanced Max MP",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Max MP",
+    "value": 30.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530031": {
+  "name": "Enhanced DEF",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "DEF",
+    "value": 31.4,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530032": {
+  "name": "Enhanced DEF",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "DEF",
+    "value": 31.4,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530033": {
+  "name": "Enhanced DEF",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "DEF",
+    "value": 31.4,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530034": {
+  "name": "Enhanced DEF",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "DEF",
+    "value": 31.4,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530035": {
+  "name": "Enhanced DEF",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "DEF",
+    "value": 31.4,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530041": {
+  "name": "Enhanced Max Shield",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Max Shield",
+    "value": 50.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530042": {
+  "name": "Enhanced Max Shield",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Max Shield",
+    "value": 50.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530043": {
+  "name": "Enhanced Max Shield",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Max Shield",
+    "value": 50.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530044": {
+  "name": "Enhanced Max Shield",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Max Shield",
+    "value": 50.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530045": {
+  "name": "Enhanced Max Shield",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Max Shield",
+    "value": 50.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530051": {
+  "name": "Enhanced Skill Power",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Skill Power",
+    "value": 1029.769,
+    "op": "Add"
+   }
+  ],
+  "cost": 5
+ },
+ "101530052": {
+  "name": "Enhanced Skill Power",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Skill Power",
+    "value": 1029.769,
+    "op": "Add"
+   }
+  ],
+  "cost": 5
+ },
+ "101530053": {
+  "name": "Enhanced Skill Power",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Skill Power",
+    "value": 1029.769,
+    "op": "Add"
+   }
+  ],
+  "cost": 5
+ },
+ "101530054": {
+  "name": "Enhanced Skill Power",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Skill Power",
+    "value": 1029.769,
+    "op": "Add"
+   }
+  ],
+  "cost": 5
+ },
+ "101530055": {
+  "name": "Enhanced Skill Power",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Skill Power",
+    "value": 1029.769,
+    "op": "Add"
+   }
+  ],
+  "cost": 5
+ },
+ "101530061": {
+  "name": "Mitigated Incoming DMG",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Incoming Damage Modifier",
+    "value": -5.3,
+    "op": "Add"
+   }
+  ],
+  "cost": 5
+ },
+ "101530071": {
+  "name": "Enhanced Double Strike",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Multi-Hit Chance",
+    "value": 12.0,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Multi-Hit Damage",
+    "value": 7.0,
+    "op": "Multiply"
+   },
+   {
+    "stat": "Additional Attack Chance",
+    "value": 12.0,
+    "op": "Add"
+   },
+   {
+    "stat": "Additional Attack Damage",
+    "value": 7.0,
+    "op": "Multiply"
+   }
+  ],
+  "cost": 5
+ },
+ "101530081": {
+  "name": "Enhanced Skill Cooldown",
+  "tier": "Tier3",
+  "effects": [
+   {
+    "stat": "Skill Cooldown",
+    "value": -5.5,
+    "op": "Add"
+   }
+  ],
+  "cost": 5
+ }
+}
