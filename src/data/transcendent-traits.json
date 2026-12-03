@@ -1,0 +1,309 @@
+{
+ "Sparky": {
+  "ability": "Zap",
+  "traits": [
+   {
+    "name": "Electric Skill Power Amplification Rate",
+    "keys": [
+     "Electric Skill Power Amplification Rate"
+    ]
+   },
+   {
+    "name": "Tingle",
+    "keys": [
+     "Tingle"
+    ]
+   },
+   {
+    "name": "Tingling Shock",
+    "keys": [
+     "Tingling Shock"
+    ]
+   }
+  ]
+ },
+ "Frost Blossom": {
+  "ability": "Bloom",
+  "traits": [
+   {
+    "name": "Chill Skill Power Amplification Rate",
+    "keys": [
+     "Chill Skill Power Amplification Rate"
+    ]
+   },
+   {
+    "name": "Frost Seed",
+    "keys": [
+     "Frost Seed"
+    ]
+   },
+   {
+    "name": "Frost Explosion",
+    "keys": [
+     "Frost Explosion"
+    ]
+   }
+  ]
+ },
+ "ATR-0 Prototype": {
+  "ability": "Protocol Zero",
+  "traits": [
+   {
+    "name": "Non-Attribute Skill Power Amplification Rate",
+    "keys": [
+     "Non-Attribute Skill Power Amplification Rate"
+    ]
+   },
+   {
+    "name": "Arche Energy Bullets",
+    "keys": [
+     "Arche Energy Bullets"
+    ]
+   },
+   {
+    "name": "Arche Explosion",
+    "keys": [
+     "Arche Explosion"
+    ]
+   }
+  ]
+ },
+ "Volcanic Heart": {
+  "ability": "Pulsating Ember",
+  "traits": [
+   {
+    "name": "Fire Skill Power Amplification Rate",
+    "keys": [
+     "Fire Skill Power Amplification Rate"
+    ]
+   },
+   {
+    "name": "Pulsating Ember",
+    "keys": [
+     "Pulsating Ember"
+    ]
+   },
+   {
+    "name": "Magma",
+    "keys": [
+     "Magma"
+    ]
+   }
+  ]
+ },
+ "Nightmare Launcher": {
+  "ability": "Dreadful Dream",
+  "traits": [
+   {
+    "name": "Toxic Skill Power Amplification Rate",
+    "keys": [
+     "Toxic Skill Power Amplification Rate"
+    ]
+   },
+   {
+    "name": "Purple Nightmare",
+    "keys": [
+     "Purple Nightmare"
+    ]
+   },
+   {
+    "name": "Venom Explosion",
+    "keys": [
+     "Venom Explosion"
+    ]
+   }
+  ]
+ },
+ "Storm Cage": {
+  "ability": "Lightning Storm",
+  "traits": [
+   {
+    "name": "Electric Shockwave",
+    "keys": [
+     "Electric Shockwave"
+    ]
+   },
+   {
+    "name": "Lightning Burst",
+    "keys": [
+     "Lightning Burst"
+    ]
+   },
+   {
+    "name": "Lightning Storm",
+    "keys": [
+     "Lightning Storm"
+    ]
+   }
+  ]
+ },
+ "Emperor's Guard Lance": {
+  "ability": "Emperor's Guard Lance",
+  "traits": [
+   {
+    "name": "Preview Mode",
+    "keys": [
+     "Preview Mode"
+    ]
+   },
+   {
+    "name": "Emperor's Majesty",
+    "keys": [
+     "Emperor's Majesty"
+    ]
+   },
+   {
+    "name": "Emperor's Judgment",
+    "keys": [
+     "Emperor's Judgment"
+    ]
+   }
+  ]
+ },
+ "Malicious Dominator": {
+  "ability": "Atrocious",
+  "traits": [
+   {
+    "name": "Blade of Malice",
+    "keys": [
+     "Blade of Malice"
+    ]
+   },
+   {
+    "name": "Encroachment of Evil",
+    "keys": [
+     "Encroachment of Evil"
+    ]
+   },
+   {
+    "name": "Malicious Explosion",
+    "keys": [
+     "Malicious Explosion"
+    ]
+   }
+  ]
+ },
+ "Unleashed Instinct": {
+  "ability": "Bloody Hunt",
+  "traits": [
+   {
+    "name": "Load Capacity",
+    "keys": [
+     "Load Capacity",
+     "Reload Time Modifier"
+    ]
+   },
+   {
+    "name": "Excessive Bleeding",
+    "keys": [
+     "Excessive Bleeding"
+    ]
+   },
+   {
+    "name": "Hunting Instinct",
+    "keys": [
+     "Hunting Instinct"
+    ]
+   }
+  ]
+ },
+ "ARMIS": {
+  "ability": "Autonomous Interception System",
+  "traits": [
+   {
+    "name": "Interceptor Missile",
+    "keys": [
+     "Interceptor Missile"
+    ]
+   },
+   {
+    "name": "Small Warhead Rocket",
+    "keys": [
+     "Small Warhead Rocket"
+    ]
+   },
+   {
+    "name": "Missile Fragment",
+    "keys": [
+     "Missile Fragment"
+    ]
+   }
+  ]
+ },
+ "Monster Hunter": {
+  "ability": "Hunter's Sense",
+  "traits": [
+   {
+    "name": "Additional Weapon ATK",
+    "keys": [
+     "Additional Weapon ATK"
+    ]
+   },
+   {
+    "name": "Chain Explosion",
+    "keys": [
+     "Chain Explosion",
+     "Fire Count"
+    ]
+   },
+   {
+    "name": "Hunter's Sense",
+    "keys": [
+     "Hunter's Sense",
+     "Ricochet",
+     "Monster Hunter"
+    ]
+   }
+  ]
+ },
+ "EXCAVA Pulsar": {
+  "ability": "Pulsar",
+  "traits": [
+   {
+    "name": "Residual Charge",
+    "keys": [
+     "Residual Charge",
+     "Voltage Overkill"
+    ]
+   },
+   {
+    "name": "Pulse Bolt",
+    "keys": [
+     "Pulse Bolt"
+    ]
+   },
+   {
+    "name": "Supercharged Compressed Round",
+    "keys": [
+     "Supercharged Compressed Round",
+     "Supercharged Singularity",
+     "Compressed Round",
+     "Shockwave"
+    ]
+   }
+  ]
+ },
+ "Raging Light": {
+  "ability": "Brand of Light",
+  "traits": [
+   {
+    "name": "Brand of Light",
+    "keys": [
+     "Brand of Light"
+    ]
+   },
+   {
+    "name": "Scattering",
+    "keys": [
+     "Scattering"
+    ]
+   },
+   {
+    "name": "Raging Light",
+    "keys": [
+     "Raging Light"
+    ]
+   }
+  ]
+ }
+}
