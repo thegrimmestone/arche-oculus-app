@@ -1,0 +1,392 @@
+/* Arche Oculus — dark, mobile-first. */
+/* --accent is the UI accent and the ONLY themeable color (topbar title,
+   primary buttons, progress bars, checkboxes, active highlights). The
+   [data-theme="..."] rules below override it per preset theme.
+   --accent-tint is the same accent precomputed as a 12% wash, used for the
+   dim background tint on general cards (see .card) — precomputed rgba per
+   theme, never color-mix, so it works in any WebView. The tint follows the
+   active theme automatically because each [data-theme] rule sets it.
+   --rarity-* are FIXED semantic colors — they identify weapon rarity and
+   never change with the theme: Transcendent rust, Ultimate gold, Rare
+   purple, Common sky blue. --rarity-*-tint are the same colors as a 12%
+   wash, used for the dim background tint on weapon cards (see
+   .weapon.rarity-*). The trait colors (gold/purple/green) live as
+   hardcoded hexes in TRAIT_COLORS (ui.js) and are likewise fixed. */
+:root {
+  --bg: #0e0f13;
+  --surface: #171a21;
+  --surface-2: #1e222c;
+  --surface-3: #262b38;
+  --border: #2c3242;
+  --text: #e8e9eb;
+  --muted: #9aa0a6;
+  --faint: #6b7280;
+  --accent: #f8c938;
+  --accent-tint: rgba(248, 201, 56, 0.12);
+  --rarity-transcendent: #BE5335;
+  --rarity-ultimate: #f8c938;
+  --rarity-rare: #dd61ff;
+  --rarity-common: #38BDF8;
+  --rarity-transcendent-tint: rgba(190, 83, 53, 0.12);
+  --rarity-ultimate-tint: rgba(248, 201, 56, 0.12);
+  --rarity-rare-tint: rgba(221, 97, 255, 0.12);
+  --rarity-common-tint: rgba(56, 189, 248, 0.12);
+  --danger: #e5484d;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+/* Preset themes — dark mode throughout; only the UI accent (and its 12%
+   tint) change. Yellow is the default and matches :root exactly. */
+[data-theme="red"] { --accent: #ff5c5c; --accent-tint: rgba(255, 92, 92, 0.12); }
+[data-theme="orange"] { --accent: #d98739; --accent-tint: rgba(217, 135, 57, 0.12); }
+[data-theme="yellow"] { --accent: #f8c938; --accent-tint: rgba(248, 201, 56, 0.12); }
+[data-theme="green"] { --accent: #00e676; --accent-tint: rgba(0, 230, 118, 0.12); }
+[data-theme="cyan"] { --accent: #31BD8E; --accent-tint: rgba(49, 189, 142, 0.12); }
+[data-theme="blue"] { --accent: #60a5fa; --accent-tint: rgba(96, 165, 250, 0.12); }
+[data-theme="indigo"] { --accent: #7076f5; --accent-tint: rgba(112, 118, 245, 0.12); }
+[data-theme="purple"] { --accent: #dd61ff; --accent-tint: rgba(221, 97, 255, 0.12); }
+[data-theme="pink"] { --accent: #f472b6; --accent-tint: rgba(244, 114, 182, 0.12); }
+[data-theme="black"] { --accent: #969ca4; --accent-tint: rgba(150, 156, 164, 0.12); }
+[data-theme="white"] { --accent: #f5f5f5; --accent-tint: rgba(245, 245, 245, 0.12); }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+#app { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* --- Top bar --- */
+.topbar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky; top: 0; z-index: 20;
+}
+.topbar h1 { font-size: 18px; margin: 0; letter-spacing: 0.4px; }
+.topbar h1 span { color: var(--accent); }
+.topbar .spacer { flex: 1; }
+.topbar .view-name { font-size: 12px; color: var(--muted); }
+.topbar .fetched { font-size: 12px; color: var(--muted); text-align: right; }
+.menu-btn {
+  appearance: none; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text);
+  border-radius: 8px; padding: 6px 10px;
+  font-size: 17px; line-height: 1; cursor: pointer; flex: none;
+}
+
+/* --- Buttons --- */
+.btn {
+  appearance: none; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text);
+  border-radius: 999px; padding: 8px 14px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #141414; }
+.btn.ghost { background: transparent; }
+.btn.danger { border-color: var(--danger); color: var(--danger); background: transparent; }
+.btn.small { padding: 5px 10px; font-size: 13px; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn.block { display: block; width: 100%; text-align: center; }
+
+/* --- Layout: content (navigation lives in the drawer) --- */
+.layout { display: flex; flex: 1; min-height: 0; }
+
+/* --- Navigation drawer (left popout) ---
+   The top tab list is gone: navigation lives in a drawer that slides in
+   from the left over a dim scrim. Settings is pinned to the bottom,
+   separated from the main items by a divider, so future tabs can be
+   added up top without cluttering the main interface. All colours come
+   from the theme variables, so the drawer follows the active theme. */
+.drawer-scrim {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45);
+  opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 40;
+}
+.drawer-scrim.open { opacity: 1; pointer-events: auto; }
+.drawer {
+  position: fixed; top: 0; left: 0; bottom: 0; width: 220px;
+  background: var(--surface); border-right: 1px solid var(--border);
+  padding: 12px 8px; display: flex; flex-direction: column; gap: 4px;
+  transform: translateX(-105%); transition: transform 0.22s ease;
+  z-index: 50; box-shadow: 8px 0 24px rgba(0, 0, 0, 0.45);
+}
+.drawer.open { transform: translateX(0); }
+.drawer-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 2px 6px 10px; font-size: 13px; font-weight: 700;
+  letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted);
+}
+.drawer-close {
+  background: transparent; border: none; color: var(--muted);
+  font-size: 20px; line-height: 1; cursor: pointer; padding: 0 2px;
+}
+.drawer-spacer { flex: 1; }
+.drawer-settings { border-top: 1px solid var(--border); padding-top: 8px; }
+.drawer-note { font-size: 12px; color: var(--faint); padding: 8px 12px; }
+.nav-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  color: var(--muted); font-weight: 600; font-size: 14px;
+  cursor: pointer; border: 1px solid transparent; background: transparent;
+  text-align: left; width: 100%;
+}
+.nav-item.active { background: var(--surface-3); color: var(--text); border-color: var(--border); }
+.nav-item .count {
+  margin-left: auto; font-size: 12px; background: var(--surface-3);
+  border-radius: 999px; padding: 1px 7px; color: var(--muted);
+}
+.content { flex: 1; min-width: 0; padding: 14px; max-width: 860px; margin: 0 auto; width: 100%; }
+
+/* --- Cards --- */
+/* General cards carry a dim 12% wash of the theme accent over their
+   surface background (via --accent-tint, set per theme), so the theme
+   tints the card backgrounds as well as the accents. Borders, text and
+   layout are unchanged. */
+.card {
+  background: linear-gradient(0deg, var(--accent-tint), var(--accent-tint)), var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+}
+.card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin: 0 0 10px; }
+.card h3 { font-size: 15px; margin: 0 0 4px; }
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
+.small { font-size: 13px; }
+.row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.row .spacer { flex: 1; }
+
+/* Hero */
+.hero .desc-name { font-size: 22px; font-weight: 800; margin: 0; }
+.hero .desc-sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.hero .stats { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; }
+.hero .stat b { display: block; font-size: 17px; }
+.hero .stat span { font-size: 12px; color: var(--muted); }
+.chip {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px;
+  color: var(--muted); background: var(--surface-2);
+}
+/* .chip.gold is the fixed Ultimate gold — it is used by the Ultimate weapon
+   pill and by the gold "Transcendent" chip for the Transcendent MODULE, and
+   both stay gold under every theme. .chip.purple is the Ancestor module
+   chip; it shares the purple hex with Rare and likewise never changes. */
+.chip.gold { color: var(--rarity-ultimate); border-color: var(--rarity-ultimate); }
+.chip.purple { color: var(--rarity-rare); border-color: var(--rarity-rare); }
+/* Weapon rarity pills — every weapon rarity gets a pill in its FIXED color:
+   Transcendent rust, Ultimate gold, Rare purple, Common sky blue. These
+   point at --rarity-*, never at --accent, so no theme can change them. */
+.chip.transcendent { color: var(--rarity-transcendent); border-color: var(--rarity-transcendent); }
+.chip.rare { color: var(--rarity-rare); border-color: var(--rarity-rare); }
+.chip.common { color: var(--rarity-common); border-color: var(--rarity-common); }
+
+/* Trigger module box */
+.trigger-box {
+  display: flex; align-items: center; gap: 10px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface-2); padding: 10px 12px;
+}
+.trigger-box .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+.trigger-box .name { font-weight: 700; }
+
+/* Lists */
+.list { list-style: none; margin: 0; padding: 0; }
+.list li {
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  padding: 7px 0; border-bottom: 1px solid var(--border);
+}
+.list li:last-child { border-bottom: none; }
+.list .name { font-weight: 600; }
+.list .meta { margin-left: auto; color: var(--muted); font-size: 13px; white-space: nowrap; }
+/* A module's effect lines (from the module repository), shown under its
+   name in the module lists and under the Trigger Module box. Each line
+   is its own block <div> — one modifier per line, then the module's
+   function text, also one line each. */
+.mod-effects { font-size: 12px; color: var(--muted); }
+ul.bullets { margin: 6px 0 0; padding-left: 18px; }
+ul.bullets li { padding: 2px 0; border: none; display: list-item; }
+ul.bullets li::marker { color: var(--faint); }
+
+/* Weapons */
+.weapon { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 10px; background: var(--surface-2); }
+/* Weapon card outline matches the rarity pill (same FIXED colors, same
+   --rarity-* variables, so border and pill stay in sync — and neither can
+   change with the theme). Border width stays 1px like every other card —
+   a subtle outline, no glow. The card background also carries a dim 12%
+   wash of its OWN rarity color (via --rarity-*-tint), layered over the
+   surface background; a weapon with no/unknown rarity keeps the plain
+   surface background (no tint, no guessed color). */
+.weapon.rarity-transcendent { border-color: var(--rarity-transcendent); background: linear-gradient(0deg, var(--rarity-transcendent-tint), var(--rarity-transcendent-tint)), var(--surface-2); }
+.weapon.rarity-ultimate { border-color: var(--rarity-ultimate); background: linear-gradient(0deg, var(--rarity-ultimate-tint), var(--rarity-ultimate-tint)), var(--surface-2); }
+.weapon.rarity-rare { border-color: var(--rarity-rare); background: linear-gradient(0deg, var(--rarity-rare-tint), var(--rarity-rare-tint)), var(--surface-2); }
+.weapon.rarity-common { border-color: var(--rarity-common); background: linear-gradient(0deg, var(--rarity-common-tint), var(--rarity-common-tint)), var(--surface-2); }
+.weapon .w-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.weapon .w-name { font-weight: 800; font-size: 16px; }
+/* Weapon DPS — a prominent row near the top of the weapon card (after
+   the ATK stats line), showing the computed DPS from computeWeaponDps
+   (ui.js). The label is a small muted caps tag and the number is large
+   and bold. The registry card uses the same .weapon class, so it gets
+   the same row. The line is omitted entirely when the DPS cannot be
+   computed. */
+.weapon .dps { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 0; }
+.weapon .dps span { font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+.weapon .dps b { font-size: 18px; }
+.ability { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.ability b { color: var(--text); }
+
+/* Transcendent points stacked bar */
+.tp-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--surface-3); margin: 8px 0 4px; }
+.tp-bar span { display: block; height: 100%; }
+.tp-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; margin-top: 4px; }
+.tp-legend .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.tp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.tp-cell { background: var(--surface-3); border-radius: var(--radius-sm); padding: 8px; text-align: center; }
+.tp-cell b { display: block; font-size: 16px; }
+.tp-cell span { font-size: 12px; color: var(--muted); }
+.not-recorded { color: var(--faint); font-style: italic; font-size: 13px; }
+
+/* External components — dropdowns with nested bullets */
+.ext-subhead { font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin: 0 0 8px; }
+details.ext-set-bonus { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); margin-bottom: 8px; }
+details.ext-set-bonus > summary { list-style: none; cursor: pointer; padding: 8px 10px; font-weight: 700; font-size: 14px; }
+details.ext-set-bonus > summary::-webkit-details-marker { display: none; }
+details.ext-set-bonus > summary::before { content: "▸"; display: inline-block; margin-right: 6px; color: var(--muted); transition: transform 0.15s ease; }
+details.ext-set-bonus[open] > summary::before { transform: rotate(90deg); }
+details.ext-set-bonus .ext-set-bonus-body { padding: 0 10px 10px; }
+details.ext-set-bonus .ext-set-bonus-body p { margin: 6px 0 0; font-size: 13px; }
+.ext-list { list-style: none; margin: 0; padding: 0; }
+.ext-list > li { border-top: 1px solid var(--border); }
+.ext-list > li:first-child { border-top: none; }
+details.ext-piece > summary { list-style: none; cursor: pointer; padding: 9px 0; font-size: 14px; }
+details.ext-piece > summary::-webkit-details-marker { display: none; }
+details.ext-piece > summary::before { content: "▸"; display: inline-block; margin-right: 6px; color: var(--muted); transition: transform 0.15s ease; }
+details.ext-piece[open] > summary::before { transform: rotate(90deg); }
+.ext-sub { list-style: none; margin: 2px 0 8px; padding: 0 0 0 20px; }
+.ext-sub > li { position: relative; padding: 2px 0 2px 16px; font-size: 13px; color: var(--muted); }
+.ext-sub > li::before { content: "*"; position: absolute; left: 2px; top: 2px; color: var(--faint); }
+.ext-sub .faint { font-size: 12px; }
+
+/* Ability stats dropdown (above the Modules card) */
+details.ability-stats > summary { list-style: none; cursor: pointer; padding: 2px 0; }
+details.ability-stats > summary::-webkit-details-marker { display: none; }
+details.ability-stats > summary::before { content: "▸"; display: inline-block; margin-right: 6px; color: var(--muted); transition: transform 0.15s ease; }
+details.ability-stats[open] > summary::before { transform: rotate(90deg); }
+details.ability-stats > summary h2 { display: inline; }
+details.ability-stats .list { margin-top: 8px; }
+details.ability-stats .list .meta b { color: var(--text); }
+
+/* Collapsible mod / core lists — same ▸ marker pattern as the ability
+   stats, external pieces and Arche Tuning totals dropdowns. All default
+   to closed so the page is not a long wall of mods; the header and count
+   stay visible. The Descendant modules card uses the ability-stats
+   pattern (its h2 is the summary). */
+details.mod-list > summary { list-style: none; cursor: pointer; padding: 2px 0; }
+details.mod-list > summary::-webkit-details-marker { display: none; }
+details.mod-list > summary::before { content: "▸"; display: inline-block; margin-right: 6px; color: var(--muted); transition: transform 0.15s ease; }
+details.mod-list[open] > summary::before { transform: rotate(90deg); }
+details.mod-list > summary h2 { display: inline; }
+details.mod-list .list { margin-top: 8px; }
+/* One mod as its own collapsible item (collapsed by default) — the
+   same ▸-marker pattern as the other dropdowns. The <li> is a flex row,
+   so the details fills it; the summary lays out the ▸ marker, the mod
+   name and the level/socket meta (margin-left auto pushes the meta
+   right). The expanded effects sit under the summary, one per line. */
+details.mod-item { flex: 1; min-width: 0; }
+details.mod-item > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 8px; }
+details.mod-item > summary::-webkit-details-marker { display: none; }
+details.mod-item > summary::before { content: "▸"; display: inline-block; margin-right: 2px; color: var(--muted); transition: transform 0.15s ease; }
+details.mod-item[open] > summary::before { transform: rotate(90deg); }
+details.mod-item .mod-effects { margin-top: 4px; }
+details.weapon-mods, details.weapon-cores, details.reactor-options { margin-top: 8px; }
+details.weapon-mods > summary, details.weapon-cores > summary, details.reactor-options > summary { list-style: none; cursor: pointer; padding: 6px 0; font-weight: 700; font-size: 14px; }
+details.weapon-mods > summary::-webkit-details-marker, details.weapon-cores > summary::-webkit-details-marker, details.reactor-options > summary::-webkit-details-marker { display: none; }
+details.weapon-mods > summary::before, details.weapon-cores > summary::before, details.reactor-options > summary::before { content: "▸"; display: inline-block; margin-right: 6px; color: var(--muted); transition: transform 0.15s ease; }
+details.weapon-mods[open] > summary::before, details.weapon-cores[open] > summary::before, details.reactor-options[open] > summary::before { transform: rotate(90deg); }
+details.weapon-mods .list, details.weapon-cores .list { margin-top: 4px; }
+details.reactor-options .bullets { margin-top: 2px; }
+
+/* Arche tuning */
+.progress { height: 10px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.progress span { display: block; height: 100%; background: var(--accent); }
+details.totals { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); margin-top: 10px; }
+details.totals summary { cursor: pointer; padding: 10px 12px; font-weight: 700; font-size: 14px; list-style: none; }
+details.totals summary::-webkit-details-marker { display: none; }
+details.totals .totals-body { padding: 0 12px 12px; }
+
+/* Loadouts */
+.loadout-group { margin-bottom: 16px; }
+.loadout-group > h2 { font-size: 15px; margin: 0 0 8px; }
+.loadout-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 12px; margin-bottom: 8px;
+  cursor: pointer; width: 100%; text-align: left; color: var(--text);
+}
+.loadout-item .name { font-weight: 700; }
+.loadout-item .meta { font-size: 12px; color: var(--muted); }
+.loadout-item .spacer { flex: 1; }
+
+/* Forms */
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+.field input[type="text"], .field input[type="number"], .field select, .field textarea {
+  width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+  color: var(--text); border-radius: var(--radius-sm); padding: 10px 12px;
+  font-size: 15px; font-family: inherit;
+}
+.field textarea { min-height: 70px; resize: vertical; }
+.field .hint { font-size: 12px; color: var(--faint); margin-top: 4px; }
+.check-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); margin-bottom: 8px; }
+.check-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.check-row .name { font-weight: 700; }
+.check-row .meta { font-size: 12px; color: var(--muted); }
+.split-row { display: flex; align-items: flex-end; gap: 6px; margin-top: 8px; }
+.split-box { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.split-box label { font-size: 11px; color: var(--muted); line-height: 1.25; }
+.split-box input[type="number"] {
+  width: 100%; text-align: center;
+  background: var(--surface-3); border: 1px solid var(--border);
+  color: var(--text); border-radius: var(--radius-sm); padding: 8px 4px; font-size: 15px;
+}
+.split-row .sep { color: var(--faint); font-weight: 700; padding-bottom: 10px; }
+.tw-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.error { background: #2a1416; border: 1px solid var(--danger); color: #ffb3b5; border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 12px; font-size: 14px; }
+.ok-note { background: #12241a; border: 1px solid #2b6b45; color: #9fe6bb; border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 12px; font-size: 14px; }
+.empty { text-align: center; color: var(--muted); padding: 28px 12px; }
+.empty .big { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+
+/* Weapon Registry sort control (header) — same surface/border treatment
+   as the other form controls, sized to sit in the header row next to the
+   "Register a weapon" button. */
+.sort-label { font-size: 13px; font-weight: 700; color: var(--muted); }
+.sort-select {
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  border-radius: var(--radius-sm); padding: 8px 10px; font-size: 14px; font-family: inherit;
+}
+
+/* Theme picker (Settings) — a grid of preset themes, each with a color
+   swatch dot in its accent color. The selected theme gets an accent border
+   and a checkmark. The swatch uses the theme's own accent hex (inline
+   style), so it shows the right color no matter which theme is active. */
+.theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.theme-option {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface-2); color: var(--text); cursor: pointer;
+  font-weight: 600; font-size: 14px; text-align: left; width: 100%; font-family: inherit;
+}
+.theme-option .swatch { width: 16px; height: 16px; border-radius: 50%; flex: none; border: 1px solid #6b7280; box-sizing: border-box; }
+.theme-option .check { margin-left: auto; color: var(--accent); font-weight: 800; }
+.theme-option.selected { border-color: var(--accent); }
+
+/* Mobile */
+@media (max-width: 640px) {
+  .content { padding: 12px; }
+  .tp-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .tw-col { grid-template-columns: 1fr 1fr; }
+}
