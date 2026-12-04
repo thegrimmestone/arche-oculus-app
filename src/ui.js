@@ -269,19 +269,23 @@ export function colorAbilityDescription(weaponName, description) {
 
 // Weapon DPS — from EFFECTIVE weapon stats (base stats after the
 // equipped modules and cores are applied), not the raw base stats.
-// The base-stat version read 1,842,447 for Shadow against an in-game
-// 14,061,567, because the API sends raw base stats and the modules and
-// cores were never applied. The effective version recomputes 14,005,563
-// for Shadow (0.40% under the in-game figure — see below for the
-// remaining gap).
-// DPS = (effective ATK + attribute ATKs) x rate x (1 + crit rate x crit
-// damage) x proc multiplier. Weak Point Damage is excluded — it only
-// applies on weak-point hits, so it is not part of sustained DPS. The
-// proc multiplier is Additional Attack for melee weapons and Multi-Hit
-// for firearms: 1 + (chance x damage), the expected extra damage from
-// the proc (Additional Attack is verified against Shadow's in-game DPS;
-// Multi-Hit is the firearm parallel, by analogy — no in-game firearm
-// DPS has been verified against yet).
+// The base-stat version read 1,842,447 for Shadow, because the API
+// sends raw base stats and the modules and cores were never applied.
+// DPS = (effective ATK + attribute ATKs) x rate x (1 + crit rate x
+// (crit damage - 1)) x proc multiplier. The crit term is the expected
+// value: a crit deals critDamage x the hit, so (1 - rate) x 1 + rate x
+// critDamage = 1 + rate x (critDamage - 1); the old form
+// (1 + rate x critDamage) double-counted the base hit on crits.
+// Weak Point Damage is excluded — it only applies on weak-point hits,
+// so it is not part of sustained DPS. The proc multiplier is
+// Additional Attack for melee weapons and Multi-Hit for firearms:
+// 1 + (chance x damage), the expected extra damage from the proc.
+// Additional Attack chance counts the core + additionalStats only,
+// NOT modules (see rule 3 in computeEffectiveWeaponStats — an
+// empirical finding, reversed from the 1.0.23 module-only rule once
+// the before-mods ground truth exposed it). Multi-Hit is the firearm
+// parallel, by analogy — no in-game firearm DPS has been verified
+// against yet.
 // Scale notes, read off the live API data: "Fire Rate" is in rounds per
 // minute (a Handgun reads 705, an Assault Rifle 571), so it is divided
 // by 60 to get shots per second; "Attack Speed" on melee weapons is
@@ -290,18 +294,22 @@ export function colorAbilityDescription(weaponName, description) {
 // (1.2 = 1.2x), so it is used as-is and NOT divided by 100. Returns
 // null when any required stat is missing, so the UI omits the DPS line
 // instead of showing 0 or a guessed number.
-// The remaining 0.40% gap for Shadow (14,005,563 vs 14,061,567) is
-// unaccounted for: the model uses the exact module effects by module
-// ID, the cores, the additionalStats, and the Attack Speed Modifier,
-// and the one empirical rule (Additional Attack Chance counts module
-// effects only — the core's +34.6 and additionalStats' +17.1 do not
-// contribute) is flagged in computeEffectiveWeaponStats rather than
-// presented as a settled mechanic. If a later in-game figure shows the
-// gap is systematic, the model — not the target — should move.
+// Verified against TWO in-game ground truths for Shadow (Matt,
+// 2026-12-03): before mods (cores + intrinsic only) 6,205,990 and
+// after mods (full build) 14,303,850. The corrected model recomputes
+// 6,360,397 (+2.49%) and 14,081,955 (-1.55%). The remaining gap is
+// unaccounted for (the model's before-to-after growth is ~4% too
+// small, most likely a small unmodelled part of the modules'
+// Additional Attack Chance). If a later in-game figure shows the gap
+// is systematic, the model — not the target — should move.
 export function computeWeaponDps(w) {
   const eff = computeEffectiveWeaponStats(w);
   if (!eff) return null;
-  const critMult = 1 + (eff.critRate / 100) * eff.critDamage;
+  // Crit is an expected-value multiplier: a crit deals critDamage x the
+  // hit, so expected damage = (1 - rate) x 1 + rate x critDamage =
+  // 1 + rate x (critDamage - 1). The old form (1 + rate x critDamage)
+  // double-counts the base hit on crits and overstates DPS.
+  const critMult = 1 + (eff.critRate / 100) * (eff.critDamage - 1);
   // Proc multiplier: Additional Attack (melee) or Multi-Hit (firearm).
   // Only one applies — a melee weapon has no Multi-Hit stats and a
   // firearm has no Additional Attack stats, so the other's chance is 0
