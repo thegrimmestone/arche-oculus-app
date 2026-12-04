@@ -21,4 +21,13 @@ end
 
 post_install do |installer|
   assertDeploymentTarget(installer)
+  # Xcode 27.2 only supports deployment targets 15.0 to 27.2.x, but the
+  # CocoaPods targets (Alamofire, Capacitor, CapawesomeCapacitorLiveUpdate,
+  # CapacitorCordova) still default to 14.0 from their podspecs. Force them
+  # to 15.0 explicitly, otherwise xcodebuild fails with exit status 65.
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+    end
+  end
 end
