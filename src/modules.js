@@ -530,33 +530,45 @@ export function computeEffectiveStats(baseStats, modules, reactor, externalCompo
 //
 // Stacking is the same rule as for Descendant stats (same-stat Adds sum,
 // same-stat Multiplies sum, effective = (base + sumAdd) x (1 +
-// sumMul/100)), with four weapon-specific rules, all verified against
-// Shadow's in-game DPS of 14,061,567 (the model below recomputes
-// 14,005,563 — 0.40% under; the remaining gap is unaccounted for, see
-// the note in computeWeaponDps):
+// sumMul/100)), with four weapon-specific rules. Verified against TWO
+// in-game ground truths for Shadow (Matt, 2026-12-03): before mods
+// (cores + intrinsic only) 6,205,990 and after mods (full build)
+// 14,303,850. The corrected model recomputes 6,360,397 (+2.49%) and
+// 14,081,955 (-1.55%). The remaining gap is unaccounted for — the
+// model's before-to-after growth is ~4% too small; the most likely
+// unmodelled piece is a small part of the modules' Additional Attack
+// Chance (see rule 3). Do not force the numbers; if a later in-game
+// figure shows the gap is systematic, the model — not the target —
+// should move.
 //   1. additionalStats are separate bonuses, NOT already in baseStats
 //      (proven: Magnus AA's baseStats has no Fire ATK but its
 //      additionalStats has "Fire ATK 8", and baseStats Rounds per
 //      Magazine is 30 while additionalStats has 0.031). They fold in
 //      like API effects, with two exceptions below.
 //   2. Critical Hit Damage is a MULTIPLIER on weapons (base 1.1, not
-//      110 points as on Descendants). An additionalStats 'Add' on it
-//      (0.128) is a RELATIVE bonus — it goes into the Multiply pool
-//      (1.1 x 1.128 = 1.2408), the same treatment as the Descendant
-//      reactor 'Percent' option. Treating it as flat points (1.228)
-//      fits worse. Module Crit Damage effects are Multiply (percent).
-//   3. Additional Attack Chance counts MODULE effects only. The core's
-//      +34.6 and the additionalStats' +17.1 do NOT contribute to the
-//      displayed DPS (including them overshoots by 22-45%); the module
-//      sum alone (41.8 + 2.2 = 44.0%) lands on target. This is an
-//      empirical finding, not a settled mechanic — flag it to the user
-//      rather than presenting it as a rule. (Additional Attack Damage
-//      DOES count everything: modules + cores.)
+//      110 points as on Descendants). An API 'Add' on it (0.128) adds
+//      the raw value to the multiplier (1.1 + 0.128 = 1.228),
+//      following the operator literally. The old reading (a relative
+//      Multiply, 1.1 x 1.128 = 1.2408) was fitted under the old,
+//      wrong crit/AA model; with the corrected model the flat reading
+//      fits better. Module Crit Damage effects are Multiply (percent).
+//      No weapon module puts Crit Damage in the Add pool, so the Add
+//      pool for it only ever holds API 'Add' values.
+//   3. Additional Attack Chance counts the CORE (+34.6) and the
+//      additionalStats (+17.1) — 51.7% total — and does NOT count
+//      module effects. This is the REVERSE of the 1.0.23 rule (which
+//      counted module effects only); that rule was fitted to the old
+//      in-game figure (14,061,567) under the old crit term, which
+//      overcounted crit and masked the error. The before-mods ground
+//      truth exposes it: with module-only chance the before-mods DPS
+//      is ~3.11M, half the in-game 6,205,990. This is an empirical
+//      finding, not a settled mechanic — flag it to the user rather
+//      than presenting it as a rule. (Additional Attack Damage DOES
+//      count everything: modules + cores.)
 //   4. "Adds {Attr} ATK equal to {pct}%[x] of {Base} ATK" (the
 //      Enhancement modules) adds pct% of the BASE weapon ATK to the
 //      attribute ATK AFTER that attribute's own multipliers — not
-//      into the Add pool before them. (Proven: 'after' gives 0.40%
-//      error, 'pool' gives 3.45%.)
+//      into the Add pool before them.
 // Attack Speed is driven by the separate "Attack Speed Modifier" stat
 // (modules give "Attack Speed Modifier +30%[+]", never "Attack Speed"
 // directly): effective Attack Speed = base x (1 + Modifier/100).
@@ -598,18 +610,20 @@ export function computeEffectiveWeaponStats(w) {
 
   // additionalStats: separate bonuses (rule 1). Conditional ones
   // ("(vs. Colossus)") are skipped — they only apply against one enemy
-  // type. 'Add' on a ratio stat is points; on Crit Damage it is a
-  // relative Multiply (rule 2); Additional Attack Chance is skipped
-  // here entirely (rule 3 — module-only).
+  // type. 'Add' on a ratio stat is points; on Crit Damage it is a flat
+  // addition to the multiplier (rule 2). Additional Attack Chance
+  // counts here (rule 3 — core + additionalStats, not modules).
   for (const s of Array.isArray(w.additionalStats) ? w.additionalStats : []) {
     if (!s || !s.name) continue;
     if (String(s.name).includes('(vs.')) continue;
-    if (s.name === 'Additional Attack Chance') continue;
     const v = Number(s.value);
     if (Number.isNaN(v)) continue;
     if (s.name.includes('Critical Hit Damage')) {
-      // Rule 2: relative Multiply, whatever the operator says.
-      addTo(mul, s.name, v * 100);
+      // Rule 2: 'Add' adds the raw value to the multiplier (1.1 + 0.128
+      // = 1.228), following the operator literally. No weapon module
+      // puts Crit Damage in the Add pool (all are Multiply), so this
+      // pool only ever holds API 'Add' values.
+      addTo(add, s.name, v);
     } else if (s.op === 'Multiply' || s.op === 'Percent') {
       addTo(mul, s.name, v * 100);
     } else if (s.op === 'Ratio') {
@@ -620,12 +634,17 @@ export function computeEffectiveWeaponStats(w) {
   }
 
   // Modules (repository, by id; name fallback for stored/manual data).
+  // Additional Attack Chance from modules does NOT feed the DPS proc
+  // (rule 3 — the proc chance is the core + additionalStats only).
+  // The module's AA Chance is still shown in the mod display; it just
+  // does not count toward the DPS number.
   for (const mod of Array.isArray(w.modules) ? w.modules : []) {
     if (!mod || !mod.name) continue;
     const effects = weaponModuleEffects(mod.id, mod.name, mod.level);
     if (!effects) continue;
     for (const eff of effects) {
       if (!eff || !eff.stat) continue;
+      if (eff.stat === 'Additional Attack Chance') continue;
       if (eff.op === 'AddsAttrAtk') {
         addsAttrAtk.push({ attr: eff.stat, pct: Number(eff.value) || 0, ofStat: eff.ofStat });
       } else if (eff.op === 'Multiply') {
@@ -636,16 +655,15 @@ export function computeEffectiveWeaponStats(w) {
     }
   }
 
-  // Cores: same conversion as additionalStats, except Additional Attack
-  // Chance is skipped (rule 3 — module-only) and Crit Damage 'Add' is
-  // a relative Multiply (rule 2).
+  // Cores: same conversion as additionalStats. Additional Attack Chance
+  // counts here (rule 3 — core + additionalStats, not modules) and
+  // Crit Damage 'Add' is a flat addition to the multiplier (rule 2).
   for (const c of Array.isArray(w.cores) ? w.cores : []) {
     if (!c || !c.name) continue;
-    if (c.name === 'Additional Attack Chance') continue;
     const v = Number(c.value);
     if (Number.isNaN(v)) continue;
     if (c.name.includes('Critical Hit Damage')) {
-      addTo(mul, c.name, v * 100);
+      addTo(add, c.name, v);
     } else if (c.op === 'Multiply' || c.op === 'Percent') {
       addTo(mul, c.name, v * 100);
     } else if (c.op === 'Ratio') {
@@ -695,15 +713,17 @@ export function computeEffectiveWeaponStats(w) {
   const ratePerSec = isMelee ? rateBase : rateBase / 60;
 
   // Crit: rate in points (base + additionalStats points, then module
-  // Multiplies); damage as a multiplier (base x (1 + Mul/100)).
+  // Multiplies); damage as a multiplier — the base plus any flat 'Add'
+  // (additionalStats/cores, rule 2), times (1 + module Multiplies/100).
   const critRate = (baseCritRate + (add.get(critRateName) || 0)) * (1 + (mul.get(critRateName) || 0) / 100);
-  const critDamage = baseCritDmg * (1 + (mul.get(critDmgName) || 0) / 100);
+  const critDamage = (baseCritDmg + (add.get(critDmgName) || 0)) * (1 + (mul.get(critDmgName) || 0) / 100);
 
   // Proc stats: Additional Attack (melee) and Multi-Hit (firearm).
-  // Chance is an Add (points) — Additional Attack Chance is module-only
-  // (rule 3), Multi-Hit Chance counts modules (and any base value).
-  // Damage is a Multiply on its base (1.0 for Additional Attack, the
-  // weapon's base Multi-Hit Damage for firearms).
+  // Chance is an Add (points) — Additional Attack Chance is the core +
+  // additionalStats (rule 3), NOT modules; Multi-Hit Chance counts
+  // modules (and any base value) — Multi-Hit is unverified, by analogy
+  // only. Damage is a Multiply on its base (1.0 for Additional Attack,
+  // the weapon's base Multi-Hit Damage for firearms).
   const addChance = (findStat(baseStats, 'Additional Attack Chance') || 0) + (add.get('Additional Attack Chance') || 0);
   const addDamage = effOf('Additional Attack Damage', findStat(baseStats, 'Additional Attack Damage') ?? 1.0);
   const multiChance = (findStat(baseStats, 'Multi-Hit Chance') || 0) + (add.get('Multi-Hit Chance') || 0);
